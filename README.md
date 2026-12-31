@@ -1,8 +1,15 @@
 # Les métiers de l'informatique, en suivant un message
 
-Deux pages web qui racontent la même histoire de deux façons :
+Trois pages web qui racontent la même histoire de trois façons :
 
+- `film-3d.html` : un film d'animation 3D de deux minutes et quart, avec dialogues, musique et sous-titres.
+- `dessin-anime.html` : la version dessinée, en huit séquences.
 - `index.html` : six démonstrations à manipuler, une par métier.
-- `dessin-anime.html` : un dessin animé de deux minutes, en huit séquences, avec sous-titres et voix en option.
 
-Aucune dépendance, aucun suivi, aucun cookie. Ouvrez les fichiers dans un navigateur, ou publiez-les avec GitHub Pages.
+Aucun suivi, aucun cookie, aucun chargement extérieur. Ouvrez les fichiers dans un navigateur, ou publiez-les avec GitHub Pages.
+
+## Modifier le film
+
+Les sources sont dans `film-3d-source/`. `npm install` puis `npm run build` recrée `film-3d.html`. Les dialogues sont dans `voix.py`, la musique et les bruitages dans `bande.py`.
+
+Moteur 3D : [three.js](https://threejs.org) (licence MIT). Voix de synthèse : [Supertonic 3](https://github.com/supertone-inc/supertonic), lue avec [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx).

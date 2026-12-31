@@ -1,0 +1,1 @@
+{"private":true,"type":"module","scripts":{"build":"esbuild main.js --bundle --minify --format=iife --outfile=film.js && node assemble.js"},"dependencies":{"three":"0.188.0"},"devDependencies":{"esbuild":"*"}}

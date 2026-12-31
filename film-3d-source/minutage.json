@@ -1,0 +1,274 @@
+[
+ {
+  "n": "ville",
+  "t0": 0,
+  "d": 14.645,
+  "l": [
+   {
+    "q": "A",
+    "x": "Salut ! Moi, c'est Ahmed.",
+    "a": 1.9,
+    "b": 3.275
+   },
+   {
+    "q": "A",
+    "x": "Et lui, c'est Message.",
+    "a": 3.625,
+    "b": 4.728
+   },
+   {
+    "q": "E",
+    "x": "Bonjour ! Je dois aller à l'autre bout de la ville, et c'est urgent !",
+    "a": 5.228,
+    "b": 9.012
+   },
+   {
+    "q": "A",
+    "x": "Alors en route ! Dans l'informatique, j'ai fait presque tous les métiers.",
+    "a": 9.362,
+    "b": 13.745
+   }
+  ]
+ },
+ {
+  "n": "code",
+  "t0": 14.645,
+  "d": 18.982,
+  "l": [
+   {
+    "q": "A",
+    "x": "Programmeur, d'abord. J'écris des instructions, et la machine obéit.",
+    "a": 0.9,
+    "b": 4.993
+   },
+   {
+    "q": "E",
+    "x": "J'avance, j'avance…",
+    "a": 5.293,
+    "b": 6.544
+   },
+   {
+    "q": "E",
+    "x": "Attention ! Il manque un bout !",
+    "a": 7.044,
+    "b": 8.62
+   },
+   {
+    "q": "A",
+    "x": "Un bug ! Attends, je corrige la ligne.",
+    "a": 10.32,
+    "b": 12.752
+   },
+   {
+    "q": "A",
+    "x": "Voilà. Tu peux réessayer !",
+    "a": 13.952,
+    "b": 15.474
+   },
+   {
+    "q": "E",
+    "x": "Ça marche !",
+    "a": 17.174,
+    "b": 17.682
+   }
+  ]
+ },
+ {
+  "n": "serveurs",
+  "t0": 33.627,
+  "d": 15.44,
+  "l": [
+   {
+    "q": "A",
+    "x": "Ensuite, administrateur. Je veille sur les serveurs, jour et nuit.",
+    "a": 0.9,
+    "b": 5.285
+   },
+   {
+    "q": "E",
+    "x": "Euh… et celui-là, il fume. C'est normal ?",
+    "a": 5.985,
+    "b": 7.684
+   },
+   {
+    "q": "A",
+    "x": "Pas du tout ! Heureusement, j'en ai prévu un deuxième.",
+    "a": 8.184,
+    "b": 11.259
+   },
+   {
+    "q": "A",
+    "x": "On bascule !",
+    "a": 11.959,
+    "b": 12.64
+   }
+  ]
+ },
+ {
+  "n": "securite",
+  "t0": 49.067,
+  "d": 19.442,
+  "l": [
+   {
+    "q": "A",
+    "x": "À la sécurité, je vérifie qui entre. Ton badge ? Parfait, tu peux passer.",
+    "a": 0.9,
+    "b": 5.942
+   },
+   {
+    "q": "V",
+    "x": "Laissez-moi entrer ! Je suis le directeur, donnez-moi vos mots de passe !",
+    "a": 7.642,
+    "b": 12.962
+   },
+   {
+    "q": "A",
+    "x": "Un vrai directeur ne demande jamais ça.",
+    "a": 13.662,
+    "b": 15.641
+   },
+   {
+    "q": "A",
+    "x": "Au revoir !",
+    "a": 16.241,
+    "b": 16.842
+   }
+  ]
+ },
+ {
+  "n": "bureau",
+  "t0": 68.509,
+  "d": 16.155,
+  "l": [
+   {
+    "q": "C",
+    "x": "L'imprimante est bloquée !",
+    "a": 0.8,
+    "b": 1.905
+   },
+   {
+    "q": "D",
+    "x": "La messagerie ne marche plus !",
+    "a": 1.955,
+    "b": 3.601
+   },
+   {
+    "q": "F",
+    "x": "Et mon écran est tout noir !",
+    "a": 3.651,
+    "b": 4.775
+   },
+   {
+    "q": "A",
+    "x": "Du calme ! Je suis responsable informatique : je regarde qui est bloqué, et je décide de l'ordre.",
+    "a": 5.275,
+    "b": 11.749
+   },
+   {
+    "q": "A",
+    "x": "Un, deux, trois. Au travail !",
+    "a": 12.149,
+    "b": 13.955
+   }
+  ]
+ },
+ {
+  "n": "pont",
+  "t0": 84.664,
+  "d": 15.291,
+  "l": [
+   {
+    "q": "E",
+    "x": "Je peux traverser ?",
+    "a": 0.9,
+    "b": 1.611
+   },
+   {
+    "q": "A",
+    "x": "Pas encore ! Un chef de projet pose les blocs dans l'ordre.",
+    "a": 1.911,
+    "b": 5.479
+   },
+   {
+    "q": "A",
+    "x": "Le besoin. Le code. Et surtout, les tests !",
+    "a": 5.879,
+    "b": 8.87
+   },
+   {
+    "q": "E",
+    "x": "Et maintenant ?",
+    "a": 9.77,
+    "b": 10.276
+   },
+   {
+    "q": "A",
+    "x": "Maintenant, oui. Vas-y !",
+    "a": 10.576,
+    "b": 11.891
+   }
+  ]
+ },
+ {
+  "n": "labo",
+  "t0": 99.955,
+  "d": 19.125,
+  "l": [
+   {
+    "q": "A",
+    "x": "Pour mon mémoire, j'ai appris à cinq machines à repérer les messages pièges.",
+    "a": 0.9,
+    "b": 4.975
+   },
+   {
+    "q": "R",
+    "x": "« Moien » ? Je ne connais pas ce mot.",
+    "a": 5.975,
+    "b": 7.814
+   },
+   {
+    "q": "A",
+    "x": "C'est du luxembourgeois. Elles ont des tonnes d'exemples en anglais, mais presque rien dans cette langue.",
+    "a": 8.214,
+    "b": 14.113
+   },
+   {
+    "q": "A",
+    "x": "Laquelle s'en sort le mieux ? C'était toute la question.",
+    "a": 14.713,
+    "b": 17.525
+   }
+  ]
+ },
+ {
+  "n": "arrivee",
+  "t0": 119.08,
+  "d": 17.18,
+  "l": [
+   {
+    "q": "E",
+    "x": "Ça y est, je suis arrivé !",
+    "a": 2.6,
+    "b": 3.692
+   },
+   {
+    "q": "A",
+    "x": "Alors, c'était quoi, ce message urgent ?",
+    "a": 4.192,
+    "b": 6.145
+   },
+   {
+    "q": "E",
+    "x": "On mange ensemble à midi ?",
+    "a": 7.245,
+    "b": 8.274
+   },
+   {
+    "q": "A",
+    "x": "Tout ça pour ça ! Bon… ça valait quand même le voyage.",
+    "a": 9.174,
+    "b": 12.18
+   }
+  ]
+ }
+]

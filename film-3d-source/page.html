@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmed et le message, le film en 3D</title>
+<meta name="description" content="Un film d'animation 3D de deux minutes sur les métiers de l'informatique, avec dialogues, musique et sous-titres.">
+<style>
+:root{color-scheme:dark;--p:#0f2230;--j:#ffc21a;--sans:"Avenir Next","Segoe UI Variable Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--p);color:#fff;font:400 1.0625rem/1.5 var(--sans);-webkit-text-size-adjust:100%}
+h1,p{margin:0}.page{max-width:1080px;margin:auto;padding:16px 16px 48px}
+#film{background:var(--p)}
+.ecran{position:relative;border-radius:12px;overflow:hidden;background:#071520;aspect-ratio:16/9;container-type:inline-size}
+canvas{display:block;width:100%;height:100%}
+#iris{position:absolute;inset:0;pointer-events:none;opacity:0;--r:75%;background:radial-gradient(circle at 50% 50%,transparent var(--r),#071520 calc(var(--r) + .3%))}
+#titre,#fin{position:absolute;pointer-events:none;opacity:0;font-weight:800;letter-spacing:-.03em;line-height:1;text-shadow:0 .04em 0 #12303a,0 .08em .3em #12303a88}
+#titre{left:6%;top:11%;font-size:10cqw}#titre small{display:block;font-size:.6em;margin-top:.12em}
+#fin{left:9%;top:12%;font-size:13cqw}
+#go{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;display:grid;place-items:end start;padding:0 0 3.5% 5%}
+#go span{width:clamp(72px,13vw,116px);aspect-ratio:1;border-radius:50%;background:var(--j);border:5px solid #12303a;display:grid;place-items:center}
+#go:hover span{background:#ffd152}#go svg{width:46%;margin-left:8%}
+.st{min-height:4.4em;padding:14px 4px 6px;font-size:clamp(1.15rem,2.6vw,1.6rem);line-height:1.4;font-weight:650;text-align:center;text-wrap:balance;max-width:46ch;margin:auto}
+.cmd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.b{min-height:44px;padding:8px 14px;border-radius:9px;border:2px solid #5d7a8a;background:none;font-weight:650}.b:hover{border-color:#fff}
+.b.x{background:var(--j);color:#12303a;border-color:var(--j);min-width:92px}.b[aria-current=true]{background:#fff;color:#12303a;border-color:#fff}
+input[type=range]{flex:1 1 180px;min-width:140px;height:44px;accent-color:var(--j);margin:0}
+#ch{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+h1{font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.1;letter-spacing:-.025em;margin:40px 0 10px;text-wrap:balance}
+.txt{max-width:60ch;color:#d0dde4}.txt+.txt{margin-top:14px}a{color:var(--j)}
+:focus-visible{outline:3px solid #8fd0ff;outline-offset:3px}
+#film:fullscreen{display:flex;flex-direction:column;justify-content:center;padding:1vh 2vw}
+#film:fullscreen .ecran{height:76vh;width:auto;max-width:100%;margin:0 auto}#film:fullscreen .st{min-height:3.6em;max-width:64ch}
+</style>
+</head>
+<body>
+<div class="page">
+  <div id="film">
+    <div class="ecran"><canvas id="c" role="img" aria-label="Film d'animation en 3D"></canvas><div id="titre">Ahmed<small>et le message</small></div><div id="fin">Fin</div><div id="iris"></div>
+      <button id="go" aria-label="Lancer le film"><span><svg viewBox="0 0 40 40"><path d="M6 3L36 20L6 37Z" fill="#12303a"/></svg></span></button></div>
+    <p class="st" id="st" aria-live="off"></p>
+    <div class="cmd"><button class="b x" id="pp">Lecture</button><input type="range" id="r" min="0" step="0.05" value="0" aria-label="Position dans le film"><button class="b" id="mu">Couper le son</button><button class="b" id="fs">Plein écran</button></div>
+  </div>
+  <div id="ch" role="group" aria-label="Séquences"></div>
+  <h1>Ahmed et le message</h1>
+  <p class="txt">Un petit message doit traverser la ville. À chaque étape, Ahmed change de métier pour l'aider à passer. En classe, mettez en pause après chaque séquence et laissez les élèves expliquer ce qui vient de se passer.</p>
+  <p class="txt">Pour manipuler vous-même le code, le réseau ou le planning : <a href="index.html">Le trajet d'un message</a>.</p>
+  <p class="txt">Les voix sont des voix de synthèse.</p>
+</div>
+<audio id="son" preload="auto" src="@@SON@@"></audio>
+<script>window.FILM=@@DATA@@;</script>
+<script>@@JS@@</script>
+</body>
+</html>
