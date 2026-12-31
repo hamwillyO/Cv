@@ -28,7 +28,10 @@ export function image(T){
   const ti=$('titre');ti.style.opacity=i?0:k(t,.15,0,.45,1,1.45,1,1.8,0);$('fin').style.opacity=dern?k(t,s.l[3].b+1.9,0,s.l[3].b+2.3,1):0;
   if($('r')!==document.activeElement||joue)$('r').value=T;R.render(scene,cam)}
 /* ---------- lecteur calé sur la bande-son ---------- */
-const au=$('son');let av=0,lent=0;
+const au=$('son');
+/* Safari se déplace mal dans un son intégré à la page : on le convertit en Blob */
+try{const o=atob(au.src.split(',')[1]),t=new Uint8Array(o.length);for(let i=0;i<o.length;i++)t[i]=o.charCodeAt(i);au.src=URL.createObjectURL(new Blob([t],{type:'audio/mp4'}))}catch(e){console.warn(e)}
+let av=0,lent=0;
 function boucle(h){if(!joue)return;const dt=min(.1,(h-av)/1000);av=h;T0+=dt;if(!au.paused&&au.readyState>2){const e=au.currentTime-T0;T0+=Math.abs(e)>.25?e:e*.1}
   if(T0>=tot-.03){T0=tot-1.2;image(T0);pause();$('pp').textContent='Revoir';fini=true;return}
   image(T0);lent=dt>.045?lent+1:max(0,lent-1);if(lent>45&&ech>.5){ech*=.75;lent=0;taille()}requestAnimationFrame(boucle)}
@@ -45,6 +48,6 @@ export function lecteur(){
   document.addEventListener('keydown',e=>{if(/BUTTON|INPUT|^A$/.test(e.target.tagName))return;if(e.key===' '){e.preventDefault();joue?pause():lire()}if(e.key==='ArrowRight')aller(S[min(S.length-1,cur+1)].t0);if(e.key==='ArrowLeft')aller(S[max(0,cur-1)].t0)});
 }
 try{init();lecteur();affiche();
-  requestIdleCallback?.(()=>S.forEach(s=>{const g=D[s.n].g,v=g.visible;g.visible=true;R.compile(scene,cam);g.visible=v}));
+  setTimeout(()=>S.forEach(s=>{const g=D[s.n].g,v=g.visible;g.visible=true;R.compile(scene,cam);g.visible=v}),300);
 }catch(e){console.error(e);$('go').hidden=true;$('st').textContent="Ce navigateur n'affiche pas la 3D. Essayez avec Chrome, Edge ou Safari à jour."}
 Object.assign(window,{image,FILM_TOT:tot,FILM_S:S,FILM_D:D});
