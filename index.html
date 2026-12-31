@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le trajet d'un message, par Willy</title>
+<meta name="description" content="Six métiers de l'informatique expliqués en suivant un seul message, avec une démonstration à manipuler pour chacun.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d2e38'/%3E%3Cpath d='M6 10h20v13H6z' fill='%23ffc21a'/%3E%3Cpath d='M6 10l10 8 10-8' fill='none' stroke='%230d2e38' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:light;
+  --petrole:#0d2e38; --petrole2:#174552; --brume:#e9efee; --blanc:#fff;
+  --ligne:#ffc21a; --texte:#12303a; --doux:#4a636b; --trait:#c4d1d1;
+  --rouge:#c23427; --vert:#17734c; --rail:56px;
+  --sans:"Avenir Next","Segoe UI Variable Display","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Roboto Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--brume);color:var(--texte);font:400 1.0625rem/1.6 var(--sans)}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:800;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #1767d2;outline-offset:3px}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:var(--sans)}
+
+/* Ouverture */
+.hero{background:var(--petrole);color:#fff;padding:clamp(40px,8vw,88px) 20px 0;overflow:hidden}
+.hero>div{max-width:1040px;margin:auto}
+.hero h1{font-size:clamp(2.6rem,9vw,5.4rem);max-width:11ch}
+.hero p{max-width:54ch;margin-top:22px;color:#d3e0e2;font-size:1.125rem}
+.plan{margin-top:34px}
+.plan a text{fill:#fff;font-size:15px;font-weight:600}
+.plan a:hover text{fill:var(--ligne)}
+.plan-m{display:none}
+@media(max-width:700px){.plan-d{display:none}.plan-m{display:block;max-width:400px}}
+
+/* La ligne : l'enveloppe reste collée à mi-écran et semble avancer */
+main{position:relative;max-width:1040px;margin:auto;padding:0 20px 0 0}
+.rail{position:absolute;top:0;bottom:0;left:0;width:var(--rail);z-index:2;pointer-events:none}
+main::before{content:"";position:absolute;left:calc(var(--rail)/2);top:0;bottom:0;width:10px;margin-left:-5px;background:var(--ligne)}
+.rail .env{position:sticky;top:46vh;width:42px;margin:30px auto 0}
+section{position:relative;padding:72px 0 40px var(--rail)}
+section::before{content:"";position:absolute;left:calc(var(--rail)/2 - 13px);top:76px;width:26px;height:26px;border-radius:50%;background:#fff;border:6px solid var(--petrole);z-index:1}
+section>*{margin-left:14px}
+h2{font-size:clamp(1.9rem,5.6vw,3rem)}
+.lead{max-width:60ch;margin-top:14px}
+.lead b{font-weight:700}
+.demo{margin-top:24px;background:var(--blanc);border-radius:14px;padding:20px}
+.demo h3{font-size:1.1rem;line-height:1.35;margin-bottom:14px;text-wrap:balance}
+.deux{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;align-items:start}
+.retenir{max-width:60ch;margin-top:20px;font-weight:600}
+.vecu{max-width:60ch;margin-top:10px;color:var(--doux);font-size:1rem}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.b{min-height:44px;padding:8px 16px;border-radius:9px;border:2px solid var(--petrole);background:#fff;font-weight:650}
+.b:hover{background:var(--brume)}
+.b.p{background:var(--petrole);color:#fff}
+.b.p:hover{background:var(--petrole2)}
+.b[aria-pressed=true]{background:var(--ligne)}
+.b:disabled{opacity:.45;cursor:default}
+.etat{min-height:3.2em;margin-top:14px;font-weight:600}
+.ok{color:var(--vert)}.ko{color:var(--rouge)}
+@media(max-width:700px){
+  :root{--rail:44px}
+  main{padding-right:12px}
+  .rail .env{width:36px}
+  section>*{margin-left:8px}
+  .demo{padding:16px 14px}
+  .deux{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Code */
+.code{background:var(--petrole);color:#e6eff0;border-radius:10px;padding:12px 0;font:500 .85rem/1.9 var(--mono);overflow-x:auto}
+.code div{padding:0 14px;white-space:pre;min-width:max-content;border-left:4px solid transparent}
+.code .on{background:#2a5a68;border-color:var(--ligne)}
+.code .bad{background:#7d2219;border-color:#ff8d80}
+.mem{display:grid;gap:10px}
+.mem div{border-bottom:1px solid var(--trait);padding-bottom:8px}
+.mem span{display:block;color:var(--doux);font-size:.9rem}
+.mem output{font:600 1rem/1.5 var(--mono);display:block;min-height:1.5em;overflow-wrap:anywhere}
+
+/* Réseau */
+.net{max-width:640px;margin:auto}
+.net line{stroke:var(--trait);stroke-width:5;transition:stroke .2s}
+.net line.via{stroke:var(--ligne);stroke-width:8}
+.net .n{cursor:pointer}
+.net .n rect{fill:var(--petrole);transition:fill .2s}
+.net .n text{fill:#fff;font-size:14.5px;font-weight:650;text-anchor:middle}
+.net .n.off rect{fill:#fff;stroke:var(--rouge);stroke-width:3;stroke-dasharray:6 4}
+.net .n.off text{fill:var(--rouge)}
+.net .fix{cursor:default}.net .fix rect{fill:#53717a}
+
+/* Accès */
+.demande{font-size:1.2rem;line-height:1.45;font-weight:650;min-height:4.4em;max-width:46ch}
+.pts{display:flex;gap:8px;margin-bottom:16px}
+.pts i{width:14px;height:14px;border-radius:50%;background:var(--trait)}
+.pts i.ok{background:var(--vert)}.pts i.ko{background:var(--rouge);border-radius:3px}
+
+/* Tickets */
+.tk{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.tk button{position:relative;text-align:left;background:var(--brume);border:2px solid transparent;border-radius:10px;padding:14px 48px 14px 14px;min-height:92px}
+.tk button:hover{border-color:var(--petrole)}
+.tk b{display:block;line-height:1.3;margin-bottom:4px}
+.tk small{font-size:.92rem;color:var(--doux);display:block;line-height:1.4}
+.tk em{position:absolute;right:10px;top:12px;width:30px;height:30px;border-radius:50%;font-style:normal;font-weight:800;display:grid;place-items:center}
+.tk .pris{border-color:var(--petrole);background:#fff}
+.tk .pris em{background:var(--ligne)}
+
+/* Planning */
+.g{display:grid;gap:8px}
+.g button{display:grid;grid-template-columns:185px 1fr;gap:12px;align-items:center;background:none;border:0;padding:4px 0;text-align:left;width:100%;min-height:44px;border-radius:8px}
+.g button:hover{background:var(--brume)}
+.piste{position:relative;height:28px;background:var(--brume);border-radius:6px}
+.piste i{position:absolute;top:0;bottom:0;border-radius:6px;background:#6d8b93;transition:left .45s,width .45s,background .3s}
+.crit .piste i{background:var(--petrole)}
+.piste u{position:absolute;top:0;bottom:0;border-radius:0 6px 6px 0;background:var(--rouge);transition:left .45s,width .45s}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:.92rem;color:var(--doux)}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+@media(max-width:700px){.g button{grid-template-columns:1fr;gap:3px;font-size:.98rem}}
+
+/* Recherche */
+.msg{background:var(--brume);border-radius:4px 14px 14px 14px;padding:16px;font-size:1.15rem;line-height:1.5;font-weight:600;min-height:6em;max-width:52ch}
+.msg small{display:block;font-weight:500;font-size:.92rem;color:var(--doux);margin-bottom:4px}
+.vue{margin-top:16px;max-width:620px}
+.vue text{font-size:16px;fill:var(--texte);font-weight:600}
+.pop{animation:pop .5s both}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.tr{stroke-dasharray:500;animation:tr 1.4s both}
+@keyframes tr{from{stroke-dashoffset:500}to{stroke-dashoffset:0}}
+.expl{max-width:60ch;margin-top:12px;min-height:5em}
+
+footer{background:var(--petrole);color:#d3e0e2;padding:52px 20px}
+footer>div{max-width:1040px;margin:auto}
+footer h2{color:#fff;margin-bottom:14px}
+footer p{max-width:58ch}
+footer a{color:var(--ligne)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero"><div>
+  <h1>Le trajet d'un message</h1>
+  <p>Je m'appelle Willy. J'ai exercé plusieurs métiers de l'informatique, et on me demande souvent ce qu'on y fait vraiment. Pour répondre, je vous propose de suivre un simple message : à chaque arrêt, un métier s'en occupe, et c'est vous qui prenez les commandes.</p>
+  <svg class="plan plan-d" viewBox="0 0 1040 190" role="group" aria-label="Plan de la ligne"></svg>
+  <svg class="plan plan-m" viewBox="0 0 360 390" role="group" aria-label="Plan de la ligne"></svg>
+</div></header>
+
+<main>
+<div class="rail" aria-hidden="true"><svg class="env" viewBox="0 0 42 30"><rect x="1.5" y="1.5" width="39" height="27" rx="4" fill="#fff" stroke="#0d2e38" stroke-width="3"/><path d="M3 4l18 14L39 4" fill="none" stroke="#0d2e38" stroke-width="3"/></svg></div>
+
+<section id="programmeur">
+  <h2>Programmeur</h2>
+  <p class="lead">Le bouton « Envoyer » ne sait rien faire tant que personne n'a écrit les instructions. Programmer, c'est découper une tâche en étapes si précises qu'une machine peut les suivre sans rien deviner.</p>
+  <div class="demo">
+    <h3>Exécutez ce programme ligne par ligne, puis glissez‑y un bug d'un seul caractère.</h3>
+    <div class="deux">
+      <div class="code" id="code" tabindex="0" role="region" aria-label="Programme"></div>
+      <div class="mem">
+        <div><span>La variable i vaut</span><output id="vi">–</output></div>
+        <div><span>Messages envoyés à</span><output id="vs">personne</output></div>
+      </div>
+    </div>
+    <p class="etat" id="pe" aria-live="polite"></p>
+    <div class="btns">
+      <button class="b p" id="pn">Étape suivante</button>
+      <button class="b" id="pl">Tout dérouler</button>
+      <button class="b" id="pr">Recommencer</button>
+      <button class="b" id="pb" aria-pressed="false">Mettre le bug</button>
+    </div>
+  </div>
+  <p class="retenir">À retenir : l'ordinateur fait ce qu'on a écrit, pas ce qu'on voulait dire. Une bonne part du métier consiste à trouver l'écart entre les deux.</p>
+  <p class="vecu">De mon côté : des interfaces pour faire dialoguer des logiciels, une application de gestion développée de bout en bout avec ses tableaux de bord, et du Python pour la recherche.</p>
+</section>
+
+<section id="admin">
+  <h2>Administrateur systèmes et réseaux</h2>
+  <p class="lead">Le message part. Il doit maintenant traverser des équipements que personne ne voit, jusqu'à un serveur qui répond jour et nuit. L'administrateur construit ce chemin, le surveille et prévoit ce qui se passera le jour où un morceau lâchera.</p>
+  <div class="demo">
+    <h3>Touchez un équipement pour le mettre en panne. Le message trouve-t-il encore sa route ?</h3>
+    <svg class="net" id="net" viewBox="0 0 400 250" role="group" aria-label="Schéma du réseau"></svg>
+    <p class="etat" id="ne" aria-live="polite"></p>
+    <div class="btns"><button class="b p" id="ng">Envoyer le message</button><button class="b" id="nr">Tout réparer</button></div>
+  </div>
+  <p class="retenir">À retenir : on double ce qui est vital. Un équipement unique sur le chemin suffit à tout arrêter, même si le reste est en double.</p>
+  <p class="vecu">De mon côté : une douzaine de serveurs, plus de deux cents postes, le réseau de l'entreprise et ses liaisons avec les partenaires, puis des environnements à cheval entre salle machine et cloud.</p>
+</section>
+
+<section id="securite">
+  <h2>Consultant en sécurité informatique</h2>
+  <p class="lead">Le message est arrivé. Qui a le droit de l'ouvrir ? Le consultant définit qui accède à quoi, vérifie que les droits suivent les arrivées et les départs, et organise des échanges sûrs avec l'extérieur.</p>
+  <div class="demo">
+    <h3>Cinq demandes arrivent. À vous d'autoriser ou de refuser.</h3>
+    <div class="pts" id="sp" aria-hidden="true"></div>
+    <p class="demande" id="sd" aria-live="polite"></p>
+    <p class="etat" id="se" aria-live="polite"></p>
+    <div class="btns" id="sb"><button class="b p" id="sy">Autoriser</button><button class="b p" id="sn">Refuser</button><button class="b" id="sx" hidden>Demande suivante</button></div>
+  </div>
+  <p class="retenir">À retenir : chacun reçoit les droits dont il a besoin pour travailler, rien de plus, et on les retire quand ils ne servent plus. C'est le principe du moindre privilège.</p>
+  <p class="vecu">De mon côté : la gestion des accès à des applications, la sécurisation d'échanges entre centres de recherche et collaborateurs, et le rapprochement de plusieurs bases pour savoir qui est encore là.</p>
+</section>
+
+<section id="responsable">
+  <h2>Responsable informatique</h2>
+  <p class="lead">Un matin, le message n'arrive plus. Trois autres problèmes tombent en même temps et l'équipe ne peut en traiter qu'un à la fois. Le responsable décide dans quel ordre, et doit pouvoir l'expliquer à ceux qui attendent.</p>
+  <div class="demo">
+    <h3>Touchez les quatre demandes dans l'ordre où vous les traiteriez.</h3>
+    <div class="tk" id="tk"></div>
+    <p class="etat" id="te" aria-live="polite"></p>
+    <div class="btns"><button class="b" id="tr">Changer l'ordre</button></div>
+  </div>
+  <p class="retenir">À retenir : la panne la plus bruyante n'est pas forcément la première à traiter. On regarde combien de personnes sont bloquées, et combien de temps prend la réparation.</p>
+  <p class="vecu">De mon côté : l'encadrement du support et des administrateurs, un outil de tickets mis en place et adapté, des tâches automatisées comme la facturation interne, et les rapports de conformité.</p>
+</section>
+
+<section id="projet">
+  <h2>Chef de projet informatique</h2>
+  <p class="lead">La messagerie a fait son temps, on la remplace. Le chef de projet traduit un besoin en étapes, met d'accord les utilisateurs, la direction et les prestataires, puis tient le cap quand une étape dérape.</p>
+  <div class="demo">
+    <h3>Touchez une étape pour lui ajouter une semaine de retard. Toutes ne se valent pas.</h3>
+    <div class="g" id="g"></div>
+    <div class="leg"><span><i style="background:#0d2e38"></i>Aucune marge</span><span><i style="background:#6d8b93"></i>Marge disponible</span><span><i style="background:#c23427"></i>Retard ajouté</span></div>
+    <p class="etat" id="ge" aria-live="polite"></p>
+    <div class="btns"><button class="b" id="gr">Revenir au plan initial</button></div>
+  </div>
+  <p class="retenir">À retenir : les étapes sans marge forment le chemin critique. Un retard sur l'une d'elles décale la livraison ; ailleurs, on a parfois de quoi l'absorber.</p>
+  <p class="vecu">De mon côté : un logiciel de gestion de stock déployé avec un prestataire et plusieurs services, un outil de suivi des demandes, et des applications internes, du cahier des charges à la mise en service.</p>
+</section>
+
+<section id="recherche">
+  <h2>Chercheur en IA, le temps d'un mémoire</h2>
+  <p class="lead">Dernier arrêt : ce message est-il honnête, ou est-ce un piège ? Mon mémoire de master compare plusieurs façons d'apprendre à une machine à reconnaître le phishing, dans un pays où l'on passe du luxembourgeois au français et à l'allemand, parfois dans la même phrase.</p>
+  <div class="demo">
+    <h3>D'abord sans machine : phishing ou message honnête ?</h3>
+    <div class="pts" id="mp" aria-hidden="true"></div>
+    <div class="msg" id="mm" aria-live="polite"></div>
+    <p class="etat" id="me" aria-live="polite"></p>
+    <div class="btns"><button class="b p" id="my">Phishing</button><button class="b p" id="mn">Honnête</button><button class="b" id="mx" hidden>Message suivant</button></div>
+  </div>
+  <p class="lead" style="margin-top:28px">Vous avez sans doute repéré l'urgence, la menace, la demande de mot de passe. Une machine doit apprendre ces indices à partir d'exemples. Or le luxembourgeois est une <b>langue peu dotée</b> : il existe très peu de textes pour l'entraîner, comparé à l'anglais. D'où la question du mémoire : quelles méthodes tiennent encore quand la langue change ?</p>
+  <div class="demo">
+    <h3>Cinq méthodes, cinq façons de regarder le même message</h3>
+    <div class="btns" id="tabs" style="margin-top:0"></div>
+    <svg class="vue" id="vue" viewBox="0 0 360 200" role="img"></svg>
+    <p class="expl" id="expl" aria-live="polite"></p>
+  </div>
+  <p class="retenir">À retenir : un modèle ne comprend que ce que ses exemples lui ont appris. Avant de lui faire confiance, on le teste dans la langue des gens qui vont s'en servir.</p>
+  <p class="vecu">Les schémas illustrent le principe de chaque méthode. Ce ne sont pas les résultats du mémoire.</p>
+</section>
+</main>
+
+<footer><div>
+  <h2>Terminus</h2>
+  <p>Un message que vous lisez en deux secondes a demandé du code, un réseau, des règles d'accès, des priorités, un projet et un peu de recherche. L'ordre des arrêts suit le message, pas mon CV : dans la vraie vie, ces métiers se croisent tous les jours.</p>
+  <p style="margin-top:18px"><a href="#programmeur">Refaire le trajet</a></p>
+</div></footer>
+
+<script>
+const $=id=>document.getElementById(id), calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const dire=(el,t,c='')=>{el.textContent=t;el.className='etat '+c};
+const env=(id)=>`<g id="${id}"><rect x="-15" y="-11" width="30" height="22" rx="3" fill="#fff" stroke="#0d2e38" stroke-width="2.5"/><path d="M-14 -9L0 2L14 -9" fill="none" stroke="#0d2e38" stroke-width="2.5"/></g>`;
+
+/* Plan de la ligne */
+(()=>{
+  const S=[['programmeur','Programmeur'],['admin','Administrateur'],['securite','Sécurité'],['responsable','Responsable'],['projet','Chef de projet'],['recherche','Recherche en IA']];
+  const D=[[70,120],[250,120],[430,60],[610,60],[790,120],[970,120]];
+  const M=S.map((_,i)=>[i%2?64:36,30+i*64]);
+  const trace=(cl,pts,d,lab)=>{
+    const s=document.querySelector(cl);
+    s.innerHTML=`<path d="${d}" fill="none" stroke="#ffc21a" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>`+
+      S.map(([id,n],i)=>{const[x,y]=pts[i];return `<a href="#${id}"><rect x="${lab?x-20:x-85}" y="${y-24}" width="${lab?290:170}" height="${lab?48:78}" fill="transparent"/><circle cx="${x}" cy="${y}" r="11" fill="#fff" stroke="#0d2e38" stroke-width="5"/><text x="${lab?x+28:x}" y="${lab?y+6:y+38}" ${lab?'style="font-size:18px"':'text-anchor="middle"'}>${n}</text></a>`}).join('')+env('h'+cl.slice(-1));
+    const p=s.querySelector('path'),L=p.getTotalLength(),e=s.lastElementChild;
+    const pose=k=>{const q=p.getPointAtLength(L*k);e.setAttribute('transform',`translate(${q.x} ${q.y})`)};
+    pose(0); if(calme)return;
+    let vu=true;new IntersectionObserver(r=>{vu=r[0].isIntersecting;if(vu)requestAnimationFrame(tic)}).observe(s);
+    const tic=t=>{if(!vu)return;const c=(t%11000)/11000;pose(Math.min(1,c*1.12));requestAnimationFrame(tic)};
+  };
+  trace('.plan-d',D,'M0 120H310L370 60H670L730 120H1040',false);
+  trace('.plan-m',M,'M36 0V30'+M.slice(1).map(([x,y],i)=>`V${y-46}L${x} ${y-18}V${y}`).join('')+'V390',true);
+})();
+
+/* Programmeur */
+(()=>{
+  const noms=['Ana','Luc','Mia'];let bug=false,l,i,env,fini,tm;
+  const src=()=>['contacts = ["Ana", "Luc", "Mia"]','i = 0',`tant que i ${bug?'<=':'<'} 3 :`,'    envoyer(contacts[i])','    i = i + 1','afficher("Terminé")'];
+  const note=['On prépare la liste. Le premier nom porte le numéro 0.','On commence au numéro 0.','','','On passe au numéro suivant, puis on remonte vérifier la condition.','Tout le monde a reçu le message.'];
+  function rendu(bad){
+    $('code').innerHTML=src().map((t,k)=>`<div class="${k===l?(bad?'bad':'on'):''}">${t.replace('<','&lt;')}</div>`).join('');
+    $('vi').textContent=i??'–';$('vs').textContent=env.join(', ')||'personne';
+    $('pn').disabled=$('pl').disabled=fini;
+  }
+  function raz(){clearInterval(tm);tm=0;l=-1;i=null;env=[];fini=false;rendu();dire($('pe'),bug?'La condition est devenue « i <= 3 ». Déroulez pour voir.':'Le programme est prêt.')}
+  function pas(){
+    if(fini)return;
+    if(l===4)l=2;else if(l===2&&!(bug?i<=3:i<3))l=5;else l++;
+    if(l===1)i=0;
+    if(l===3){
+      if(i>2){fini=true;clearInterval(tm);rendu(true);dire($('pe'),'Plantage : le numéro 3 n\'existe pas, la liste s\'arrête à 2. Un seul « = » en trop et le programme tombe.','ko');return}
+      env.push(noms[i]);
+    }
+    if(l===4)i++;
+    if(l===5){fini=true;clearInterval(tm)}
+    rendu();
+    dire($('pe'),l===2?((bug?i<=3:i<3)?`${i} ${bug?'<=':'<'} 3 est vrai : on entre dans la boucle.`:'3 < 3 est faux : on sort de la boucle.'):l===3?`Le message part vers ${noms[i]}.`:note[l],l===5?'ok':'');
+  }
+  $('pn').onclick=()=>{clearInterval(tm);pas()};
+  $('pl').onclick=()=>{clearInterval(tm);pas();tm=setInterval(pas,900)};
+  $('pr').onclick=raz;
+  $('pb').onclick=e=>{bug=!bug;e.target.setAttribute('aria-pressed',bug);e.target.textContent=bug?'Retirer le bug':'Mettre le bug';raz()};
+  raz();
+})();
+
+/* Réseau */
+(()=>{
+  const N={poste:[48,125,'Votre poste'],sw:[148,125,'Switch'],ra:[245,45,'Routeur A'],rb:[245,205,'Routeur B'],s1:[348,45,'Serveur 1'],s2:[348,205,'Serveur 2']};
+  const E=[['poste','sw'],['sw','ra'],['sw','rb'],['ra','s1'],['ra','s2'],['rb','s2'],['rb','s1']];
+  const off=new Set(),svg=$('net');let run=0;
+  svg.innerHTML=E.map(([a,b])=>`<line data-e="${a}-${b}" x1="${N[a][0]}" y1="${N[a][1]}" x2="${N[b][0]}" y2="${N[b][1]}"/>`).join('')+
+    Object.entries(N).map(([k,[x,y,t]])=>`<g class="n ${k==='poste'?'fix':''}" data-n="${k}" ${k==='poste'?'':`role="button" tabindex="0" aria-pressed="false" aria-label="${t}"`}><rect x="${x-46}" y="${y-24}" width="92" height="48" rx="9"/><text x="${x}" y="${y+4.5}">${t}</text></g>`).join('')+env('ne2');
+  const e=$('ne2');e.style.display='none';
+  const chemin=()=>{const q=[['poste']],vu=new Set(['poste']);while(q.length){const c=q.shift(),n=c.at(-1);if(n[0]==='s'&&n!=='sw')return c;for(const[a,b]of E)if(a===n&&!off.has(b)&&!vu.has(b)){vu.add(b);q.push([...c,b])}}return null};
+  const arr=k=>[N[k][0],N[k][1]-31];const net=()=>{run++;e.style.display='none';svg.querySelectorAll('.via').forEach(x=>x.classList.remove('via'))};
+  function envoyer(){
+    net();const c=chemin(),moi=run;
+    if(!c){dire($('ne'),off.has('sw')?'Bloqué dès le départ : ce switch n\'a pas de remplaçant. C\'est le point faible de ce réseau.':off.has('s1')&&off.has('s2')?'Le chemin existe, mais aucun serveur ne répond au bout.':'Les deux routeurs sont tombés : il n\'y a plus de route.','ko');return}
+    c.slice(1).forEach((b,k)=>svg.querySelector(`[data-e="${c[k]}-${b}"]`).classList.add('via'));
+    const fin=()=>dire($('ne'),`Message livré par le ${N[c[2]][2].toLowerCase().replace(/ (.)$/,(_,x)=>' '+x.toUpperCase())}, sur le ${N[c[3]][2].toLowerCase()}.`+(off.size?' Le réseau a contourné la panne tout seul.':''),'ok');
+    e.style.display='';const pose=(x,y)=>e.setAttribute('transform',`translate(${x} ${y})`);
+    if(calme){pose(...arr(c[3]));fin();return}
+    dire($('ne'),'En route…');const t0=performance.now();
+    (function tic(t){if(moi!==run)return;const k=Math.max(0,Math.min(2.9999,(t-t0)/650)),j=k|0,f=k-j,a=N[c[j]],b=j===2?arr(c[3]):N[c[j+1]];pose(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f);k<2.9999?requestAnimationFrame(tic):fin()})(t0);
+  }
+  svg.querySelectorAll('.n:not(.fix)').forEach(g=>{
+    const f=()=>{const k=g.dataset.n;off.has(k)?off.delete(k):off.add(k);g.classList.toggle('off',off.has(k));g.setAttribute('aria-pressed',off.has(k));envoyer()};
+    g.onclick=f;g.onkeydown=v=>{if(v.key==='Enter'||v.key===' '){v.preventDefault();f()}};
+  });
+  $('ng').onclick=envoyer;
+  $('nr').onclick=()=>{off.clear();svg.querySelectorAll('.off').forEach(g=>{g.classList.remove('off');g.setAttribute('aria-pressed',false)});net();dire($('ne'),'Tout fonctionne.')};
+  dire($('ne'),'Tout fonctionne. Envoyez un premier message, puis cassez quelque chose.');
+})();
+
+/* Quiz commun : sécurité et phishing */
+function quiz({pts,q,etat,oui,non,suite,Q,montrer,bilan}){
+  let k=0,s=0;const P=$(pts);
+  const aff=()=>{montrer(Q[k]);dire($(etat),'');$(oui).hidden=$(non).hidden=false;$(suite).hidden=true};
+  const rep=r=>{const b=r===Q[k].r;s+=b;P.children[k].className=b?'ok':'ko';dire($(etat),(b?'Oui. ':'Pas tout à fait. ')+Q[k].e,b?'ok':'ko');$(oui).hidden=$(non).hidden=true;$(suite).hidden=false;$(suite).textContent=k<Q.length-1?suiteTxt:'Voir le bilan';$(suite).focus({preventScroll:true})};
+  const suiteTxt=$(suite).textContent;
+  const deb=()=>{k=s=0;P.innerHTML=Q.map(()=>'<i></i>').join('');aff()};
+  $(oui).onclick=()=>rep(true);$(non).onclick=()=>rep(false);
+  $(suite).onclick=()=>{if(k>=Q.length){deb();return}k++;if(k<Q.length)aff();else{montrer(null,s);dire($(etat),bilan(s));$(suite).textContent='Rejouer'}};
+  deb();
+}
+quiz({pts:'sp',etat:'se',oui:'sy',non:'sn',suite:'sx',
+  montrer:(q,s)=>$('sd').textContent=q?q.t:`${s} bonne${s>1?'s':''} décision${s>1?'s':''} sur 5.`,
+  bilan:s=>s===5?'Sans faute. Dans la réalité, ces demandes arrivent par dizaines, et souvent un vendredi soir.':'Chaque erreur ici est un classique du métier.',
+  Q:[
+  {t:'Une comptable demande l\'accès au dossier des factures.',r:true,e:'C\'est son travail. Bloquer sans raison pousse les gens à contourner les règles.'},
+  {t:'Un stagiaire veut les droits administrateur pour installer une imprimante.',r:false,e:'Le besoin est réel, le droit demandé est démesuré. Quelqu\'un du support installe l\'imprimante.'},
+  {t:'Le compte d\'une collègue partie le mois dernier essaie de se connecter.',r:false,e:'Ce compte aurait dû être fermé le jour du départ. On le coupe et on cherche qui l\'utilise.'},
+  {t:'Un partenaire veut déposer un fichier par le canal chiffré prévu pour cela.',r:true,e:'Le canal existe justement pour ça. Le refuser, c\'est récolter une pièce jointe non protégée.'},
+  {t:'Le « directeur » réclame un mot de passe par mail, tout de suite.',r:false,e:'Un mot de passe ne se transmet jamais, à personne. On rappelle le directeur sur son numéro habituel.'}]});
+quiz({pts:'mp',etat:'me',oui:'my',non:'mn',suite:'mx',
+  montrer:(q,s)=>$('mm').innerHTML=q?`<small>${q.l}</small><span lang="${q.c}">${q.t}</span>`:`${s} bonne${s>1?"s":""} réponse${s>1?"s":""} sur 4.`,
+  bilan:s=>'Même sans parler toutes ces langues, on s\'en sort grâce au contexte. La machine, elle, part de zéro.',
+  Q:[
+  {l:'Luxembourgeois',c:'lb',t:'Moien, Äre Kont gëtt haut gespaart. Klickt direkt hei a gitt Äert Passwuert an.',r:true,e:'« Bonjour, votre compte sera bloqué aujourd\'hui. Cliquez ici et saisissez votre mot de passe. » Menace, urgence, mot de passe : tout y est.'},
+  {l:'Français et luxembourgeois mélangés',c:'lb',t:'Moien, la réunion ass um 14 Auer am Sall 3. À tantôt !',r:false,e:'« Bonjour, la réunion est à 14 h en salle 3. » Le mélange des langues surprend un modèle, mais ici il est banal.'},
+  {l:'Allemand',c:'de',t:'Ihr Paket wartet. Zahlen Sie 2,99 € innerhalb von 24 Stunden, sonst geht es zurück.',r:true,e:'« Votre colis attend. Payez 2,99 € sous 24 heures, sinon il repart. » La petite somme sert à récupérer votre carte bancaire.'},
+  {l:'Français',c:'fr',t:'Bonjour, votre attestation est prête. Vous pouvez passer la retirer au guichet.',r:false,e:'Pas de lien, pas de pression, rien à saisir.'}]});
+
+/* Tickets */
+(()=>{
+  const T=[['La messagerie ne répond plus',40,2],['L\'imprimante d\'un bureau est bloquée',3,1],['L\'écran du guichet d\'accueil est noir',15,.5],['Un poste à préparer pour une arrivée',1,2]];
+  const h=x=>x===.5?'30 minutes':x+' heure'+(x>1?'s':'');
+  const cout=o=>{let t=0,c=0;for(const k of o){t+=T[k][2];c+=t*T[k][1]}return c};
+  const perms=a=>a.length<2?[a]:a.flatMap((x,i)=>perms(a.filter((_,j)=>j!==i)).map(p=>[x,...p]));
+  const best=perms([0,1,2,3]).sort((a,b)=>cout(a)-cout(b))[0];let o=[];
+  $('tk').innerHTML=T.map((t,k)=>`<button data-k="${k}"><b>${t[0]}</b><small>${t[1]} personne${t[1]>1?'s':''} bloquée${t[1]>1?'s':''}<br>${h(t[2])} de réparation</small><em></em></button>`).join('');
+  const B=[...$('tk').children];
+  const aff=()=>{B.forEach((b,k)=>{const p=o.indexOf(k);b.className=p<0?'':'pris';b.lastChild.textContent=p<0?'':p+1});
+    if(o.length<4){dire($('te'),o.length?`Encore ${4-o.length} à placer.`:'Par quoi commencez-vous ?');return}
+    const c=Math.round(cout(o)),m=Math.round(cout(best));
+    c<=m?dire($('te'),`${c} heures d'attente cumulées, c'est le minimum. Débloquer le guichet en 30 minutes avant d'attaquer la grosse panne fait gagner du temps à tout le monde.`,'ok')
+      :dire($('te'),`${c} heures d'attente cumulées par vos collègues. On peut descendre à ${m}. Indice : quelle réparation courte libère beaucoup de monde ?`,'ko')};
+  B.forEach((b,k)=>b.onclick=()=>{if(!o.includes(k)&&o.length<4){o.push(k);aff()}});
+  $('tr').onclick=()=>{o=[];aff()};aff();
+})();
+
+/* Planning */
+(()=>{
+  const T=[['Recueillir les besoins',2,[]],['Cahier des charges',2,[0]],['Développement',4,[1]],['Reprise des données',2,[1]],['Tests',2,[2,3]],['Formation',1,[2]],['Mise en service',1,[4,5]]];
+  let r=T.map(()=>0),avant=11;
+  const calc=()=>{const s=[],f=[];T.forEach((t,k)=>{s[k]=Math.max(0,...t[2].map(d=>f[d]));f[k]=s[k]+t[1]+r[k]});const fin=f[6],lf=T.map(()=>fin);for(let k=6;k>=0;k--)T[k][2].forEach(d=>lf[d]=Math.min(lf[d],lf[k]-T[k][1]-r[k]));return{s,f,fin,m:lf.map((x,k)=>x-f[k])}};
+  $('g').innerHTML=T.map((t,k)=>`<button data-k="${k}"><span>${t[0]}</span><span class="piste"><i></i><u></u></span></button>`).join('');
+  const B=[...$('g').children];
+  function aff(k){
+    const c=calc(),H=Math.max(16,c.fin);
+    B.forEach((b,j)=>{b.className=c.m[j]===0?'crit':'';const[i,u]=b.lastChild.children,p=x=>x/H*100+'%';i.style.left=p(c.s[j]);i.style.width=p(T[j][1]);u.style.left=p(c.s[j]+T[j][1]);u.style.width=p(r[j]);b.setAttribute('aria-label',`${T[j][0]}, ${T[j][1]+r[j]} semaines, marge ${c.m[j]}`)});
+    const d=c.fin-11;
+    if(k==null)dire($('ge'),`Mise en service prévue à la fin de la semaine ${c.fin}.`);
+    else if(c.fin>avant)dire($('ge'),`« ${T[k][0]} » prend une semaine de plus et la livraison recule d'autant : fin de semaine ${c.fin}, soit ${d} semaine${d>1?"s":""} de retard.`,'ko');
+    else dire($('ge'),`Une semaine de plus pour « ${T[k][0]} », et la livraison ne bouge pas. ${c.m[k]?`Il reste ${c.m[k]} semaine${c.m[k]>1?'s':''} de marge.`:'Mais la marge est épuisée : le prochain retard se paiera.'}`,'ok');
+    avant=c.fin;
+  }
+  B.forEach((b,k)=>b.onclick=()=>{if(r[k]>=3){dire($('ge'),'Trois semaines de retard sur la même étape : là, on convoque une réunion.','ko');return}r[k]++;aff(k)});
+  $('gr').onclick=()=>{r=T.map(()=>0);aff()};aff();
+})();
+
+/* Modèles */
+(()=>{
+  const J='#ffc21a',R='#c23427',V='#17734c',P='#0d2e38',d=s=>`style="animation-delay:${s}s"`;
+  const mots=['Kont','gespaart','klickt','Passwuert'];
+  const M=[
+  ['Régression logistique','Chaque mot reçoit un poids, positif s\'il sent le piège, négatif s\'il rassure. On additionne et on obtient une probabilité. Rapide, et on peut expliquer chaque décision.',
+   ()=>[['Passwuert',120,R],['klickt',85,R],['gespaart',70,R],['Moien',-45,V]].map(([w,n,c],i)=>`<g class="pop" ${d(i*.25)}><text x="100" y="${36+i*34}" text-anchor="end">${w}</text><rect x="${n>0?170:170+n}" y="${20+i*34}" width="${Math.abs(n)}" height="22" rx="4" fill="${c}"/></g>`).join('')+`<line x1="170" y1="12" x2="170" y2="150" stroke="${P}" stroke-width="2"/><g class="pop" ${d(1.2)}><text x="170" y="182" text-anchor="middle">Somme positive : plutôt phishing</text></g>`],
+  ['SVM','Chaque message devient un point. La méthode cherche la frontière qui sépare les deux groupes en laissant la plus large bande vide possible, pour mieux classer les messages à venir.',
+   ()=>[[50,60],[80,100],[45,120],[105,65],[120,40]].map(([x,y],i)=>`<circle class="pop" ${d(i*.08)} cx="${x}" cy="${y}" r="8" fill="${V}"/>`).join('')+[[250,130],[285,90],[300,140],[235,155],[320,60]].map(([x,y],i)=>`<rect class="pop" ${d(.4+i*.08)} x="${x-8}" y="${y-8}" width="16" height="16" fill="${R}"/>`).join('')+`<path class="pop" ${d(1)} d="M135 10H255L215 165H95Z" fill="${J}" opacity=".35"/><path class="tr" ${d(1.1)} d="M195 10L155 165" stroke="${P}" stroke-width="4"/><text x="60" y="190" text-anchor="middle">Honnête</text><text x="285" y="190" text-anchor="middle">Phishing</text>`],
+  ['Forêt aléatoire','Des dizaines d\'arbres posent chacun leurs propres questions : y a-t-il un lien ? parle-t-on d\'argent ? Chaque arbre vote et la majorité l\'emporte. Un arbre seul se trompe facilement, une forêt beaucoup moins.',
+   ()=>[1,1,0,1,1].map((v,i)=>{const x=40+i*70;return `<g class="pop" ${d(i*.2)}><path d="M${x} 30L${x-16} 66M${x} 30L${x+16} 66M${x+16} 66L${x+6} 98M${x+16} 66L${x+26} 98" stroke="#6d8b93" stroke-width="3" fill="none"/>${[[x,30],[x-16,66],[x+16,66],[x+6,98],[x+26,98]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="6" fill="${P}"/>`).join('')}</g><g class="pop" ${d(1+i*.15)}><rect x="${x-29}" y="116" width="58" height="26" rx="6" fill="${v?R:V}"/><text x="${x}" y="134" text-anchor="middle" style="fill:#fff;font-size:13px">${v?'piège':'honnête'}</text></g>`}).join('')+`<g class="pop" ${d(2)}><text x="180" y="180" text-anchor="middle">4 voix contre 1 : phishing</text></g>`],
+  ['RoBERTa','Un modèle de la famille BERT. Il a lu d\'énormes quantités de textes anglais et relie les mots entre eux : « cliquez » n\'a pas le même sens à côté de « mot de passe » qu\'à côté de « photo ». Reste à voir ce qu\'il en fait dans une autre langue.',
+   ()=>{const x=[45,133,218,310];return [[0,1,2],[1,2,3],[2,3,6],[0,3,4]].map(([a,b,w],i)=>`<path class="tr" ${d(.4+i*.3)} d="M${x[a]} 128Q${(x[a]+x[b])/2} ${128-(x[b]-x[a])*.85} ${x[b]} 128" fill="none" stroke="${i===2?J:'#6d8b93'}" stroke-width="${w}"/>`).join('')+mots.map((w,i)=>`<g class="pop" ${d(i*.1)}><rect x="${x[i]-42}" y="130" width="84" height="32" rx="7" fill="${P}"/><text x="${x[i]}" y="151" text-anchor="middle" style="fill:#fff">${w}</text></g>`).join('')+`<text x="180" y="190" text-anchor="middle">Trait épais : lien fort entre deux mots</text>`}],
+  ['XLM-RoBERTa','La version multilingue, entraînée sur une centaine de langues. L\'idée : deux phrases de même sens tombent au même endroit, quelle que soit la langue. Le luxembourgeois ne figure pas dans la liste : il faut compter sur sa parenté avec l\'allemand, et c\'est tout l\'enjeu.',
+   ()=>`<circle class="pop" ${d(1)} cx="180" cy="98" r="46" fill="${J}" opacity=".45"/>`+[['password',50,30,165,82],['mot de passe',300,30,196,84],['Passwort',50,170,166,113],['Passwuert ?',300,176,236,134]].map(([w,a,b,c,e],i)=>`<path class="tr" ${d(.3+i*.2)} d="M${a} ${b+(b<90?10:-18)}L${c} ${e}" stroke="#6d8b93" stroke-width="3"/><circle class="pop" ${d(1.1+i*.15)} cx="${c}" cy="${e}" r="7" fill="${i===3?R:P}"/><text class="pop" ${d(i*.1)} x="${a}" y="${b}" text-anchor="middle">${w}</text>`).join('')]];
+  $('tabs').innerHTML=M.map(m=>`<button class="b">${m[0]}</button>`).join('');
+  const B=[...$('tabs').children];
+  const va=k=>{B.forEach((b,j)=>b.setAttribute('aria-pressed',j===k));$('vue').innerHTML=M[k][2]();$('vue').setAttribute('aria-label','Schéma : '+M[k][0]);$('expl').textContent=M[k][1]};
+  B.forEach((b,k)=>b.onclick=()=>va(k));va(0);
+  new IntersectionObserver((r,o)=>{if(r[0].isIntersecting){va(0);o.disconnect()}},{threshold:.4}).observe($('vue'));
+})();
+</script>
+</body>
+</html>
