@@ -1,5 +1,8 @@
-# Le trajet d'un message
+# Les métiers de l'informatique, en suivant un message
 
-Page web interactive qui explique six métiers de l'informatique en suivant un seul message. Chaque arrêt propose une démonstration à manipuler.
+Deux pages web qui racontent la même histoire de deux façons :
 
-Tout tient dans `index.html` : aucune dépendance, aucun suivi, aucun cookie. Ouvrez le fichier dans un navigateur, ou publiez-le avec GitHub Pages.
+- `index.html` : six démonstrations à manipuler, une par métier.
+- `dessin-anime.html` : un dessin animé de deux minutes, en huit séquences, avec sous-titres et voix en option.
+
+Aucune dépendance, aucun suivi, aucun cookie. Ouvrez les fichiers dans un navigateur, ou publiez-les avec GitHub Pages.
