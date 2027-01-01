@@ -21,7 +21,7 @@ function tableau(n,t,d,m,titre){const u=min(1,max(0,t/d)),z=m.z[0]+(m.z[1]-m.z[0
   else{const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#14242f');g.addColorStop(1,'#31485a');x.fillStyle=g;x.fillRect(0,0,W,H);txt('Image à venir',W/2,H/2,44,{al:'center',c:'#9fb2bf',w:450})}
   m.plus?.(t,d,pos);
   const v=x.createRadialGradient(W/2,H*.45,H*.45,W/2,H/2,W*.68);v.addColorStop(0,'rgba(6,12,18,0)');v.addColorStop(1,'rgba(6,12,18,.5)');x.fillStyle=v;x.fillRect(0,0,W,H);grain(t,.07);m.texte?.(t,d);
-  if(titre){const a=k(t,.25,0,.6,1,d-.6,1,d-.2,0),g=x.createLinearGradient(0,H-300,0,H);g.addColorStop(0,'rgba(6,12,18,0)');g.addColorStop(1,`rgba(6,12,18,${.78*a})`);x.fillStyle=g;x.fillRect(0,H-300,W,300);txt(titre,80+k(t,.25,-60,.7,0),H-74,92,{w:650,c:'#fff',a})}}
+  if(titre){const a=k(t,.25,0,.6,1,d-.6,1,d-.2,0),g=x.createLinearGradient(0,H-360,0,H);g.addColorStop(0,'rgba(6,12,18,0)');g.addColorStop(1,`rgba(6,12,18,${.78*a})`);x.fillStyle=g;x.fillRect(0,H-360,W,360);const dx=k(t,.25,-60,.7,0);txt(titre,80+dx,H-132,88,{w:650,c:'#fff',a});txt(m.role,82,H-66,48,{w:500,c:'#fff',a:a*k(t,.6,0,1,1)})}}
 const M=(z0,z1,x0=0,x1=0,y0=0,y1=0,p)=>({z:[z0,z1],x:[x0,x1],y:[y0,y1],p});
 /* ---- planches ---- */
 const P={
@@ -65,10 +65,22 @@ rech.vie=(t,d,pos)=>{halo(...pos(1000,310),420,.15+.014*sin(t*1.6)+.008*sin(t*6.
 const TA=l('arrivee')[0].a;arr.vie=(t,d,pos)=>{halo(...pos(1265,95),420,.10+.01*sin(t*1.5),'255,195,110');for(let i=0;i<5;i++){const f=(t*.16+i/5)%1;halo(...pos(700+sin(f*7+i)*14,690-f*130),26+f*34,.11*sin(f*PI),'235,235,240')}};
 arr.plus=(t,d,pos)=>{const[X,Y]=pos(806,492);if(dans(t,TA-.75,TA+.5))x.globalAlpha=k(t,TA,1,TA+.45,0),trait([[-20,Y],[X,Y]],ROUGE,9,k(t,TA-.75,0,TA,1)),x.globalAlpha=1;halo(X+14,Y-6,150,t<TA?.05:.16+.45*Math.exp(-(t-TA)*2.4),'255,232,200')};
 arr.texte=(t,d)=>{const a=k(t,TA+.15,0,TA+.55,1,d-.5,1,d-.1,0);if(!a)return;const w=larg("Bien arrivé. Je t'appelle",52,500)+84;x.globalAlpha=a;rr(90,110-(1-a)*16,w,176,34,ENCRE);txt("Bien arrivé. Je t'appelle",132,182-(1-a)*16,52,{c:'#fff',a});txt("tout à l'heure.",132,248-(1-a)*16,52,{c:'#fff',a})};
+/* le message traverse chaque décor : trajet, moment, puis petite bulle au bout du trait */
+function voyage(t,pos,p,t0,t1,o={}){const q=p.map(a=>pos(...a)),u=o.pause?k(t,t0,0,o.pause[0],o.u,o.pause[1],o.u,t1,1):k(t,t0,0,t1,1);if(t<t0)return;x.shadowColor='rgba(6,12,18,.55)';x.shadowBlur=10*c.width/W;const[X,Y]=trait(q,ROUGE,8,u);x.shadowBlur=0;if(X<-40||X>W+40)return;
+  rr(X-46,Y-32,92,58,16,'#fff');x.beginPath();x.moveTo(X-22,Y+24);x.lineTo(X-26,Y+44);x.lineTo(X+2,Y+24);x.fillStyle='#fff';x.fill();x.fillStyle=ENCRE;x.fillRect(X-28,Y-17,56,7);x.fillRect(X-28,Y-1,36,7);
+  if(o.bloque&&u>=1){const a=k(t,t1,0,t1+.25,1),b=54+20*(1-a);x.globalAlpha=a;x.beginPath();x.arc(X+72,Y-4,b*.5,0,7);x.fillStyle=ROUGE;x.fill();x.strokeStyle='#fff';x.lineWidth=7;x.beginPath();x.moveTo(X+62,Y-14);x.lineTo(X+82,Y+6);x.moveTo(X+82,Y-14);x.lineTo(X+62,Y+6);x.stroke();x.globalAlpha=1}}
+const dos=(m,f)=>{const v=m.vie;m.vie=(t,d,pos,z)=>{v(t,d,pos,z);f(t,d,pos)}};
+code.plus=(t,d,pos)=>voyage(t,pos,[[1195,742],[1195,470],[1680,470]],1.1,3.0,{pause:[1.7,2.1],u:.36});
+dos(admin,(t,d,pos)=>voyage(t,pos,[[-60,575],[610,400],[990,400],[1680,575]],.5,4.6));
+dos(secu,(t,d,pos)=>voyage(t,pos,[[-60,470],[1120,470],[1720,470]],.5,4.2,{pause:[2,3.1],u:.64}));
+dos(resp,(t,d,pos)=>voyage(t,pos,[[-60,205],[800,205]],.5,1.7,{bloque:1}));
+proj.plus=(t,d,pos)=>voyage(t,pos,[[985,960],[985,800],[800,655]],.5,1.9);
+rech.plus=(t,d,pos)=>voyage(t,pos,[[815,-60],[815,445],[930,560]],.4,1.5);
+code.role="écrit ce que fait le bouton « Envoyer »";admin.role='garde la route ouverte';secu.role='empêche les autres de le lire';resp.role='agit quand plus rien ne passe';proj.role='remplace la messagerie sans tout bloquer';rech.role="vérifie que ce n'est pas un piège";
 const PLANS={ouverture:[[0,(t,d)=>tableau('ouverture',t,d,quai)],[l('ouverture')[1].b+.5,P.message]],
  code:[[0,(t,d)=>tableau('code',t,d,code,'Programmeur')],[coupe('code',1),P.code]],
  admin:[[0,(t,d)=>tableau('admin',t,d,admin,'Administrateur')],[coupe('admin',2),P.reseau]],
- securite:[[0,(t,d)=>tableau('securite',t,d,secu,'Sécurité')],[coupe('securite',1),P.acces]],
+ securite:[[0,(t,d)=>tableau('securite',t,d,secu,'Consultant en sécurité')],[coupe('securite',1),P.acces]],
  responsable:[[0,(t,d)=>tableau('responsable',t,d,resp,'Responsable informatique')],[coupe('responsable',1),P.priorites]],
  projet:[[0,(t,d)=>tableau('projet',t,d,proj,'Chef de projet')],[coupe('projet',1),P.planning]],
  recherche:[[0,(t,d)=>tableau('recherche',t,d,rech,'Chercheur')],[coupe('recherche',1),P.modeles],[coupe('recherche',2),P.langues]],

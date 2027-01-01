@@ -2,146 +2,146 @@
  {
   "n": "ouverture",
   "t0": 0,
-  "d": 10.0,
+  "d": 14.0,
   "l": [
    {
-    "x": "Un message arrive en moins d'une seconde.",
+    "x": "J'envoie un message. Il arrive en moins d'une seconde.",
     "a": 1.6,
-    "b": 3.277
+    "b": 4.164
    },
    {
-    "x": "J'ai passé ma carrière dans cette seconde.",
-    "a": 3.679,
-    "b": 5.5
+    "x": "En chemin, il passe entre les mains de six métiers. Je les ai exercés. Suivons-le.",
+    "a": 4.8,
+    "b": 9.5
    }
   ]
  },
  {
   "n": "code",
-  "t0": 10.0,
+  "t0": 14.0,
   "d": 12.0,
   "l": [
    {
-    "x": "Au départ, il y a du code. Programmer, c'est prévoir ce que fera la machine quand tout va bien.",
+    "x": "Tout commence par le bouton « Envoyer ». Ce qu'il doit faire, c'est le programmeur qui l'écrit.",
     "a": 0.8,
-    "b": 5.84
+    "b": 4.922
    },
    {
-    "x": "Et surtout quand la connexion tombe, au pire moment.",
-    "a": 6.85,
-    "b": 9.181
+    "x": "Il prévoit même le pire : si la connexion tombe, le message repart tout seul.",
+    "a": 5.85,
+    "b": 10.1
    }
   ]
  },
  {
   "n": "admin",
-  "t0": 22.0,
-  "d": 14.0,
+  "t0": 26.0,
+  "d": 16.0,
   "l": [
    {
-    "x": "Le message traverse ensuite des machines que personne ne regarde.",
+    "x": "Le message est parti. Il traverse maintenant des câbles, des routeurs, des serveurs.",
     "a": 0.8,
-    "b": 3.942
+    "b": 5.329
    },
    {
-    "x": "Administrateur, mon travail était qu'on continue à ne pas les regarder.",
-    "a": 4.292,
-    "b": 7.664
+    "x": "L'administrateur veille sur eux, jour et nuit.",
+    "a": 5.679,
+    "b": 7.921
    },
    {
-    "x": "Tout équipement finit par lâcher. Ce qui compte, c'est ce qui prend le relais.",
-    "a": 8.35,
-    "b": 12.067
+    "x": "Si l'un d'eux tombe en panne, un autre prend le relais, et le message continue sa route.",
+    "a": 8.85,
+    "b": 13.603
    }
   ]
  },
  {
   "n": "securite",
-  "t0": 36.0,
+  "t0": 42.0,
   "d": 14.0,
   "l": [
    {
-    "x": "Consultant en sécurité, je posais toujours la même question : qui a accès à quoi, et pourquoi ?",
+    "x": "En chemin, personne d'autre ne doit pouvoir le lire. C'est là qu'intervient le consultant en sécurité.",
     "a": 0.8,
-    "b": 5.856
+    "b": 5.934
    },
    {
-    "x": "Le danger vient rarement d'un génie en capuche. Plus souvent d'un compte oublié après un départ.",
+    "x": "Il contrôle qui a accès à quoi, et il ferme les comptes oubliés, comme celui d'une salariée déjà partie.",
     "a": 6.85,
-    "b": 11.822
+    "b": 12.398
    }
   ]
  },
  {
   "n": "responsable",
-  "t0": 50.0,
-  "d": 14.0,
+  "t0": 56.0,
+  "d": 12.0,
   "l": [
    {
-    "x": "Responsable informatique, je réparais de moins en moins, et je décidais de plus en plus.",
+    "x": "Et le jour où plus aucun message ne passe ? Tout le monde appelle en même temps.",
     "a": 0.8,
-    "b": 5.423
+    "b": 4.794
    },
    {
-    "x": "Quand tout tombe en même temps, il faut choisir ce qui attend, et le dire à ceux qui attendent.",
-    "a": 6.35,
-    "b": 11.148
+    "x": "Le responsable informatique décide quoi réparer en premier, et il l'explique à ceux qui attendent.",
+    "a": 5.35,
+    "b": 10.543
    }
   ]
  },
  {
   "n": "projet",
-  "t0": 64.0,
+  "t0": 68.0,
   "d": 12.0,
   "l": [
    {
-    "x": "Chef de projet, je fais avancer ensemble des gens qui n'ont pas le même calendrier.",
+    "x": "Un jour, il faut remplacer toute la messagerie. C'est le chef de projet qui réunit tout le monde.",
     "a": 0.8,
-    "b": 4.474
+    "b": 5.719
    },
    {
-    "x": "Une semaine de retard peut passer inaperçue. La même, au mauvais endroit, repousse tout.",
-    "a": 5.35,
-    "b": 10.245
+    "x": "Il sait quel retard est sans conséquence, et lequel repousse toute la livraison.",
+    "a": 6.35,
+    "b": 10.316
    }
   ]
  },
  {
   "n": "recherche",
-  "t0": 76.0,
-  "d": 16.0,
+  "t0": 80.0,
+  "d": 18.0,
   "l": [
    {
-    "x": "Reste une question : ce message est-il honnête ?",
+    "x": "Dernière question avant d'arriver : et si ce message était un piège ?",
     "a": 0.8,
-    "b": 2.723
+    "b": 4.17
    },
    {
-    "x": "Pour mon mémoire, j'ai comparé cinq modèles qui cherchent les messages piégés.",
-    "a": 3.35,
-    "b": 6.934
+    "x": "Pour mon mémoire, j'ai comparé cinq modèles d'intelligence artificielle qui repèrent le phishing.",
+    "a": 4.85,
+    "b": 9.351
    },
    {
-    "x": "Au Luxembourg, trois langues se croisent dans une même phrase. Et pour l'une d'elles, les exemples manquent.",
-    "a": 7.85,
-    "b": 13.412
+    "x": "Le défi, au Luxembourg : trois langues dans une même phrase, et très peu d'exemples en luxembourgeois.",
+    "a": 10.35,
+    "b": 15.821
    }
   ]
  },
  {
   "n": "arrivee",
-  "t0": 92.0,
+  "t0": 98.0,
   "d": 14.0,
   "l": [
    {
-    "x": "Le message est arrivé. Moins d'une seconde.",
+    "x": "Le message est arrivé.",
     "a": 1.5,
-    "b": 3.67
+    "b": 2.56
    },
    {
-    "x": "Si chacun a bien fait son travail, personne ne s'en rend compte.",
-    "a": 4.611,
-    "b": 7.5
+    "x": "Une seconde, six métiers. Je les ai exercés, et je sais les faire travailler ensemble.",
+    "a": 3.172,
+    "b": 8.0
    }
   ]
  }

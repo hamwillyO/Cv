@@ -4,14 +4,14 @@ sys.path.insert(0,'.')
 from tts import dire,ecoute
 SR=44100;SID=int(sys.argv[1]) if len(sys.argv)>1 else 6
 # plan, silence avant, silence après, [(texte, silence avant)]
-S=[('ouverture',1.6,3.6,[("Un message arrive en moins d'une seconde.",0),("J'ai passé ma carrière dans cette seconde.",.35)]),
-('code',.8,1.9,[("Au départ, il y a du code. Programmer, c'est prévoir ce que fera la machine quand tout va bien.",0),("Et surtout quand la connexion tombe, au pire moment.",.6)]),
-('admin',.8,1.2,[("Le message traverse ensuite des machines que personne ne regarde.",0),("Administrateur, mon travail était qu'on continue à ne pas les regarder.",.35),("Tout équipement finit par lâcher. Ce qui compte, c'est ce qui prend le relais.",.6)]),
-('securite',.8,1.5,[("Consultant en sécurité, je posais toujours la même question : qui a accès à quoi, et pourquoi ?",0),("Le danger vient rarement d'un génie en capuche. Plus souvent d'un compte oublié après un départ.",.6)]),
-('responsable',.8,1.1,[("Responsable informatique, je réparais de moins en moins, et je décidais de plus en plus.",0),("Quand tout tombe en même temps, il faut choisir ce qui attend, et le dire à ceux qui attendent.",.6)]),
-('projet',.8,1.2,[("Chef de projet, je fais avancer ensemble des gens qui n'ont pas le même calendrier.",0),("Une semaine de retard peut passer inaperçue. La même, au mauvais endroit, repousse tout.",.6)]),
-('recherche',.8,1.0,[("Reste une question : ce message est-il honnête ?",0),("Pour mon mémoire, j'ai comparé cinq modèles qui cherchent les messages piégés.",.35),("Au Luxembourg, trois langues se croisent dans une même phrase. Et pour l'une d'elles, les exemples manquent.",.6)]),
-('arrivee',1.5,6.0,[("Le message est arrivé. Moins d'une seconde.",0),("Si chacun a bien fait son travail, personne ne s'en rend compte.",.6)])]
+S=[('ouverture',1.6,3.6,[("J'envoie un message. Il arrive en moins d'une seconde.",0),("En chemin, il passe entre les mains de six métiers. Je les ai exercés. Suivons-le.",.35)]),
+('code',.8,1.6,[("Tout commence par le bouton « Envoyer ». Ce qu'il doit faire, c'est le programmeur qui l'écrit.",0),("Il prévoit même le pire : si la connexion tombe, le message repart tout seul.",.5)]),
+('admin',.8,1.2,[("Le message est parti. Il traverse maintenant des câbles, des routeurs, des serveurs.",0),("L'administrateur veille sur eux, jour et nuit.",.35),("Si l'un d'eux tombe en panne, un autre prend le relais, et le message continue sa route.",.5)]),
+('securite',.8,1.5,[("En chemin, personne d'autre ne doit pouvoir le lire. C'est là qu'intervient le consultant en sécurité.",0),("Il contrôle qui a accès à quoi, et il ferme les comptes oubliés, comme celui d'une salariée déjà partie.",.5)]),
+('responsable',.8,1.1,[("Et le jour où plus aucun message ne passe ? Tout le monde appelle en même temps.",0),("Le responsable informatique décide quoi réparer en premier, et il l'explique à ceux qui attendent.",.5)]),
+('projet',.8,1.2,[("Un jour, il faut remplacer toute la messagerie. C'est le chef de projet qui réunit tout le monde.",0),("Il sait quel retard est sans conséquence, et lequel repousse toute la livraison.",.5)]),
+('recherche',.8,1.0,[("Dernière question avant d'arriver : et si ce message était un piège ?",0),("Pour mon mémoire, j'ai comparé cinq modèles d'intelligence artificielle qui repèrent le phishing.",.35),("Le défi, au Luxembourg : trois langues dans une même phrase, et très peu d'exemples en luxembourgeois.",.5)]),
+('arrivee',1.5,6.0,[("Le message est arrivé.",0),("Une seconde, six métiers. Je les ai exercés, et je sais les faire travailler ensemble.",.6)])]
 norm=lambda t:re.sub(r'[^a-zàâçéèêëîïôûùü ]','',t.lower().replace("'",' ')).split()
 def taille(a):
     e=np.convolve(np.abs(a),np.ones(441)/441,'same');i=np.where(e>.005)[0];return a[max(0,i[0]-900):i[-1]+4500]
@@ -24,7 +24,7 @@ for n,av,ap,L in S:
     for j,(x,g) in enumerate(L):
         best=None
         for e in range(4):
-            a,sr=dire(x,SID,[1.1,1.07,1.12,1.05][e],24);a=taille(a);y=ecoute(a,sr);r=difflib.SequenceMatcher(None,norm(x),norm(y)).ratio()
+            a,sr=dire(x.replace('« ','').replace(' »',''),SID,[1.1,1.07,1.12,1.05][e],24);a=taille(a);y=ecoute(a,sr);r=difflib.SequenceMatcher(None,norm(x),norm(y)).ratio()
             if best is None or r>best[0]+.02:best=(r,a,y)
             if r>.97:break
         r,a,y=best;a=np.tanh(a/np.sqrt((a**2)[np.abs(a)>.01].mean())*.13);t+=g;DD=len(a)/SR
