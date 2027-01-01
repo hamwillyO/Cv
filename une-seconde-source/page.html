@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Une seconde, film d'animation</title>
+<meta name="description" content="Ce qui se passe pendant la seconde où un message voyage, raconté par quelqu'un qui a exercé les métiers qu'il traverse.">
+<style>
+@font-face{font-family:"Archivo V";src:url(@@ARCHIVO@@) format("woff2");font-weight:100 900}
+@font-face{font-family:"Plex";src:url(@@PLEX4@@) format("woff2");font-weight:400}
+@font-face{font-family:"Plex";src:url(@@PLEX5@@) format("woff2");font-weight:500}
+:root{color-scheme:dark;--n:#0d1820;--r:#e0593f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--n);color:#eef1f2;font:400 1.0625rem/1.55 "Archivo V",Arial,sans-serif;-webkit-text-size-adjust:100%}
+h1,p{margin:0}.page{max-width:1160px;margin:auto;padding:16px 16px 56px}#film{background:var(--n)}
+.ecran{position:relative;overflow:hidden;background:#081017;aspect-ratio:16/9}canvas{display:block;width:100%;height:100%}
+#go{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;display:grid;place-items:end start;padding:0 0 4% 5%}
+#go span{width:clamp(64px,9vw,96px);aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center}#go:hover span{background:#ffe3db}#go svg{width:38%;margin-left:8%}
+.st{min-height:4.4em;padding:16px 4px 6px;font-size:clamp(1.1rem,2.3vw,1.45rem);line-height:1.45;font-weight:500;text-align:center;text-wrap:balance;max-width:50ch;margin:auto}
+.cmd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.b{min-height:44px;padding:8px 14px;border-radius:4px;border:1px solid #4c606c;background:none;font-weight:550}.b:hover{border-color:#fff}.b.x{background:#fff;color:var(--n);border-color:#fff;min-width:92px}.b[aria-current=true]{background:#eef1f2;color:var(--n);border-color:#eef1f2}
+input[type=range]{flex:1 1 180px;min-width:140px;height:44px;accent-color:var(--r);margin:0}#ch{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.05;letter-spacing:-.025em;font-weight:700;margin:52px 0 14px}
+.txt{max-width:62ch;color:#c5d0d5}.txt+.txt{margin-top:14px}a{color:#ff9a84}:focus-visible{outline:2px solid #8fd0ff;outline-offset:3px}
+#film:fullscreen{display:flex;flex-direction:column;justify-content:center;padding:1vh 2vw}#film:fullscreen .ecran{height:78vh;width:auto;max-width:100%;margin:0 auto}#film:fullscreen .st{min-height:3.4em;max-width:70ch}
+</style>
+</head>
+<body>
+<div class="page">
+  <div id="film"><div class="ecran"><canvas id="c" role="img" aria-label="Film d'animation"></canvas><button id="go" aria-label="Lancer le film"><span><svg viewBox="0 0 40 40"><path d="M6 3L36 20L6 37Z" fill="#0d1820"/></svg></span></button></div>
+  <p class="st" id="st"></p>
+  <div class="cmd"><button class="b x" id="pp">Lecture</button><input type="range" id="r" min="0" step="0.05" value="0" aria-label="Position dans le film"><button class="b" id="mu">Couper le son</button><button class="b" id="fs">Plein écran</button></div></div>
+  <div id="ch" role="group" aria-label="Séquences"></div>
+  <h1>Une seconde</h1>
+  <p class="txt">Ce qui se passe pendant qu'un message voyage, raconté par quelqu'un qui a exercé les métiers qu'il traverse.</p>
+  <p class="txt">Les illustrations ont été créées avec un outil d'IA et la narration est une voix de synthèse. Le chronomètre et les données des schémas sont là pour illustrer.</p>
+</div>
+<audio id="son" preload="auto" src="@@SON@@"></audio>
+<script>const FILM=@@DATA@@;</script>
+<script>@@JS@@</script>
+</body>
+</html>
