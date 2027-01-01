@@ -2,146 +2,146 @@
  {
   "n": "ouverture",
   "t0": 0,
-  "d": 11.892,
+  "d": 10.0,
   "l": [
    {
     "x": "Un message arrive en moins d'une seconde.",
-    "a": 2.6,
-    "b": 4.439
+    "a": 1.6,
+    "b": 3.277
    },
    {
     "x": "J'ai passé ma carrière dans cette seconde.",
-    "a": 5.339,
-    "b": 7.292
+    "a": 3.679,
+    "b": 5.5
    }
   ]
  },
  {
   "n": "code",
-  "t0": 11.892,
-  "d": 12.849,
+  "t0": 10.0,
+  "d": 12.0,
   "l": [
    {
     "x": "Au départ, il y a du code. Programmer, c'est prévoir ce que fera la machine quand tout va bien.",
-    "a": 1.6,
-    "b": 7.195
+    "a": 0.8,
+    "b": 5.84
    },
    {
     "x": "Et surtout quand la connexion tombe, au pire moment.",
-    "a": 8.195,
-    "b": 10.849
+    "a": 6.85,
+    "b": 9.181
    }
   ]
  },
  {
   "n": "admin",
-  "t0": 24.741,
-  "d": 17.179,
+  "t0": 22.0,
+  "d": 14.0,
   "l": [
    {
     "x": "Le message traverse ensuite des machines que personne ne regarde.",
-    "a": 1.5,
-    "b": 5.126
+    "a": 0.8,
+    "b": 3.942
    },
    {
     "x": "Administrateur, mon travail était qu'on continue à ne pas les regarder.",
-    "a": 5.726,
-    "b": 9.814
+    "a": 4.292,
+    "b": 7.664
    },
    {
     "x": "Tout équipement finit par lâcher. Ce qui compte, c'est ce qui prend le relais.",
-    "a": 10.914,
-    "b": 15.279
+    "a": 8.35,
+    "b": 12.067
    }
   ]
  },
  {
   "n": "securite",
-  "t0": 41.92,
-  "d": 16.187,
+  "t0": 36.0,
+  "d": 14.0,
   "l": [
    {
     "x": "Consultant en sécurité, je posais toujours la même question : qui a accès à quoi, et pourquoi ?",
-    "a": 1.5,
-    "b": 7.357
+    "a": 0.8,
+    "b": 5.856
    },
    {
     "x": "Le danger vient rarement d'un génie en capuche. Plus souvent d'un compte oublié après un départ.",
-    "a": 8.457,
-    "b": 14.287
+    "a": 6.85,
+    "b": 11.822
    }
   ]
  },
  {
   "n": "responsable",
-  "t0": 58.107,
-  "d": 15.312,
+  "t0": 50.0,
+  "d": 14.0,
   "l": [
    {
     "x": "Responsable informatique, je réparais de moins en moins, et je décidais de plus en plus.",
-    "a": 1.5,
-    "b": 6.873
+    "a": 0.8,
+    "b": 5.423
    },
    {
     "x": "Quand tout tombe en même temps, il faut choisir ce qui attend, et le dire à ceux qui attendent.",
-    "a": 7.973,
-    "b": 13.412
+    "a": 6.35,
+    "b": 11.148
    }
   ]
  },
  {
   "n": "projet",
-  "t0": 73.419,
-  "d": 15.099,
+  "t0": 64.0,
+  "d": 12.0,
   "l": [
    {
     "x": "Chef de projet, je fais avancer ensemble des gens qui n'ont pas le même calendrier.",
-    "a": 1.5,
-    "b": 6.085
+    "a": 0.8,
+    "b": 4.474
    },
    {
     "x": "Une semaine de retard peut passer inaperçue. La même, au mauvais endroit, repousse tout.",
-    "a": 7.185,
-    "b": 12.899
+    "a": 5.35,
+    "b": 10.245
    }
   ]
  },
  {
   "n": "recherche",
-  "t0": 88.518,
-  "d": 17.932,
+  "t0": 76.0,
+  "d": 16.0,
   "l": [
    {
     "x": "Reste une question : ce message est-il honnête ?",
-    "a": 1.5,
-    "b": 3.825
+    "a": 0.8,
+    "b": 2.723
    },
    {
     "x": "Pour mon mémoire, j'ai comparé cinq modèles qui cherchent les messages piégés.",
-    "a": 4.525,
-    "b": 8.72
+    "a": 3.35,
+    "b": 6.934
    },
    {
     "x": "Au Luxembourg, trois langues se croisent dans une même phrase. Et pour l'une d'elles, les exemples manquent.",
-    "a": 9.82,
-    "b": 15.932
+    "a": 7.85,
+    "b": 13.412
    }
   ]
  },
  {
   "n": "arrivee",
-  "t0": 106.45,
-  "d": 16.266,
+  "t0": 92.0,
+  "d": 14.0,
   "l": [
    {
     "x": "Le message est arrivé. Moins d'une seconde.",
-    "a": 2.4,
-    "b": 4.819
+    "a": 1.5,
+    "b": 3.67
    },
    {
     "x": "Si chacun a bien fait son travail, personne ne s'en rend compte.",
-    "a": 5.819,
-    "b": 9.266
+    "a": 4.611,
+    "b": 7.5
    }
   ]
  }

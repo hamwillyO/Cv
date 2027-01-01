@@ -2,7 +2,7 @@
 
 Quatre pages web sur les mêmes métiers, de quatre façons :
 
-- `une-seconde.html` : la version pour adultes. Un film illustré de deux minutes sur ce qui se passe pendant qu'un message voyage.
+- `une-seconde.html` : la version pour adultes. Un film illustré de moins de deux minutes sur ce qui se passe pendant qu'un message voyage.
 - `film-3d.html` : un film d'animation 3D de deux minutes et quart, avec dialogues, musique et sous-titres.
 - `dessin-anime.html` : la version dessinée, en huit séquences, racontée par Ahmed avec musique et bruitages.
 - `index.html` : six démonstrations à manipuler, une par métier.
